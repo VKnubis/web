@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Life / Death Home</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Cpath d='M32 14 12 30h6v20h10V38h8v12h10V30h6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
-<body>
-  <div class="custom-bg-layer" id="customBgLayer" aria-hidden="true"></div>
-  <div class="custom-bg-scrim" aria-hidden="true"></div>
+<body data-layout="center" data-mode="dark" data-scene="none" data-tiles="m">
+  <!-- ============ Background layers ============ -->
+  <div class="bg" id="bg" aria-hidden="true"></div>
 
-  <div class="pkg-scene" aria-hidden="true">
+  <div class="scene scene-lifedeath" aria-hidden="true">
     <div class="pkg-corner top-left"></div>
     <div class="pkg-corner top-right"></div>
     <div class="pkg-corner bottom-left"></div>
@@ -18,304 +19,295 @@
     <div class="pkg-dot"></div>
     <img class="pkg-flower top" src="assets/img/flower-top.png" alt="">
     <img class="pkg-flower bottom" src="assets/img/flower-bottom.png" alt="">
-    <div class="pkg-text death">
-      <div class="pkg-kanji">生</div>
-      <div class="pkg-word">LIFE</div>
-    </div>
-    <div class="pkg-text life">
-      <div class="pkg-kanji">死</div>
-      <div class="pkg-word">DEATH</div>
-    </div>
-    <span class="pkg-petal dark p1"></span>
-    <span class="pkg-petal dark p2"></span>
-    <span class="pkg-petal light p3"></span>
-    <span class="pkg-petal light p4"></span>
-    <span class="pkg-petal dark p5"></span>
-    <span class="pkg-petal dark p6"></span>
-    <span class="pkg-petal dark p7"></span>
-    <span class="pkg-petal dark p8"></span>
-    <span class="pkg-petal dark p9"></span>
-    <span class="pkg-petal dark p10"></span>
-    <span class="pkg-petal dark p11"></span>
-    <span class="pkg-petal light p12"></span>
-    <span class="pkg-petal dark p13"></span>
-    <span class="pkg-petal light p14"></span>
-    <span class="pkg-petal light p15"></span>
-    <span class="pkg-petal light p16"></span>
-    <span class="pkg-petal light p17"></span>
-    <span class="pkg-petal light p18"></span>
-    <span class="pkg-petal light p19"></span>
-    <span class="pkg-petal light p20"></span>
-    <span class="pkg-petal dark p21"></span>
-    <span class="pkg-petal dark p22"></span>
-    <span class="pkg-petal dark p23"></span>
-    <span class="pkg-petal dark p24"></span>
-    <span class="pkg-petal dark p25"></span>
-    <span class="pkg-petal dark p26"></span>
-    <span class="pkg-petal light p27"></span>
-    <span class="pkg-petal light p28"></span>
-    <span class="pkg-petal light p29"></span>
-    <span class="pkg-petal light p30"></span>
-    <span class="pkg-petal light p31"></span>
-    <span class="pkg-petal light p32"></span>
-    <span class="pkg-petal light p33"></span>
-    <span class="pkg-petal light p34"></span>
-    <span class="pkg-petal light p35"></span>
-    <span class="pkg-petal light p36"></span>
+    <div class="pkg-text death"><div class="pkg-kanji">生</div><div class="pkg-word">LIFE</div></div>
+    <div class="pkg-text life"><div class="pkg-kanji">死</div><div class="pkg-word">DEATH</div></div>
+    <div class="pkg-petals" id="pkgPetals"></div>
   </div>
 
-  <div class="aurora-scene" aria-hidden="true">
-    <span class="aurora-blob b1"></span>
-    <span class="aurora-blob b2"></span>
-    <span class="aurora-blob b3"></span>
-    <span class="aurora-blob b4"></span>
+  <div class="scene scene-aurora" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
   </div>
 
-  <div class="terminal-scene" aria-hidden="true"></div>
+  <div class="scene scene-terminal" aria-hidden="true"></div>
 
-  <div class="clock-widget" aria-live="polite">
-    <div class="clock-copy">
-      <time class="clock-time" id="clockTime"></time>
-      <span class="clock-date" id="clockDate"></span>
-    </div>
-    <div class="weather-widget" id="weatherWidget" hidden>
-      <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
-      <span class="weather-temp" id="weatherTemp"></span>
-    </div>
+  <div class="scene scene-synth" aria-hidden="true">
+    <div class="synth-sun"></div>
+    <div class="synth-grid"></div>
   </div>
 
-  <main class="desktop">
-    <div class="desktop-shell">
-      <form id="searchForm" class="search-form" role="search">
-        <label class="sr-only" for="searchInput">Search Google or type a website</label>
-        <input id="searchInput" type="text" placeholder="Search Google or type a website" autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false">
-        <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
-      </form>
-      <div class="note-panel hidden" id="notePanel">
-        <div class="note-panel-head">
-          <span class="note-title">Notes</span>
-          <div class="note-actions">
-            <button class="note-mode active" type="button" data-note-mode="write">Write</button>
-            <button class="note-mode" type="button" data-note-mode="preview">Preview</button>
-            <button class="note-close" id="closeNotes" type="button" aria-label="Close notes">x</button>
-          </div>
-        </div>
-        <div class="note-tabs" id="noteTabs" role="tablist" aria-label="Notes"></div>
-        <textarea id="notes" aria-label="Homepage notes" placeholder="Write reminders, plans, or anything you want to keep on your homepage. Try # heading, - bullet, - [ ] checkbox, **bold**, *italic*, [link](https://example.com)"></textarea>
-        <div class="notes-preview hidden" id="notesPreview" aria-label="Notes preview"></div>
-        <div class="note-tools">
-          <div class="note-hint">Notes save automatically on this computer.</div>
-          <div class="note-actions">
-            <button class="note-rename" id="noteRename" type="button">Rename</button>
-            <button class="note-delete" id="noteDelete" type="button">Delete</button>
-            <button class="note-tab-add" id="noteTabAdd" type="button" aria-label="Add note">+</button>
-          </div>
-        </div>
+  <div class="scene scene-stars" aria-hidden="true" id="starsScene"></div>
+
+  <div class="scene scene-fx" aria-hidden="true" id="fxScene"></div>
+
+  <div class="dim" aria-hidden="true"></div>
+
+  <!-- ============ Top-right toolbar ============ -->
+  <div class="toolbar" role="toolbar" aria-label="Page tools">
+    <button class="tool-btn" id="editToggle" type="button" title="Edit shortcuts (E)" aria-label="Edit shortcuts" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>
+    </button>
+    <button class="tool-btn" id="notesToggle" type="button" title="Notes (N)" aria-label="Open notes" aria-expanded="false" aria-controls="notesDrawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+    </button>
+    <button class="tool-btn" id="settingsToggle" type="button" title="Settings (S)" aria-label="Open settings" aria-expanded="false" aria-controls="settingsDrawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ Edit-mode banner ============ -->
+  <div class="edit-banner" id="editBanner" hidden>
+    <span>Click to edit · drag to move · drop on a folder to put it inside</span>
+    <button type="button" class="btn btn-accent btn-sm" id="editDone">Done</button>
+  </div>
+
+  <!-- ============ Main ============ -->
+  <main class="home">
+    <section class="hero" id="hero">
+      <time class="clock" id="clock"></time>
+      <div class="hero-sub">
+        <span id="date"></span>
+        <span class="weather" id="weather" hidden><span id="weatherIcon" aria-hidden="true"></span><span id="weatherTemp"></span></span>
       </div>
-    </div>
+      <div class="greeting" id="greeting" hidden></div>
+    </section>
+
+    <form class="search" id="searchForm" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="searchInput">Search or type a website</label>
+      <input id="searchInput" type="text" placeholder="Search or type a website" autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false">
+      <div class="suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+    </form>
+
+    <nav class="tiles" id="tiles" aria-label="Shortcuts"></nav>
   </main>
 
-  <section class="folder-panel hidden" id="googleFolder" data-folder-panel="google" aria-label="Google stuff">
-    <div class="folder-head">
-      <span>Google Stuff</span>
-      <button class="folder-close" type="button" data-folder-close aria-label="Close Google folder">x</button>
-    </div>
-    <div class="folder-grid">
-      <a class="folder-link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google-search" aria-hidden="true"></span>
-        <span class="folder-label"><strong>Google</strong><small>Search</small></span>
-      </a>
-      <a class="folder-link" href="https://mail.google.com" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google-mail" aria-hidden="true"></span>
-        <span class="folder-label"><strong>Gmail</strong><small>Inbox</small></span>
-      </a>
-      <a class="folder-link" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google-drive" aria-hidden="true"></span>
-        <span class="folder-label"><strong>Drive</strong><small>Files</small></span>
-      </a>
-      <a class="folder-link" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google" aria-hidden="true">C</span>
-        <span class="folder-label"><strong>Calendar</strong><small>Schedule</small></span>
-      </a>
-      <a class="folder-link" href="https://keep.google.com" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google" aria-hidden="true">K</span>
-        <span class="folder-label"><strong>Keep</strong><small>Quick notes</small></span>
-      </a>
-      <a class="folder-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon google-youtube" aria-hidden="true"></span>
-        <span class="folder-label"><strong>YouTube</strong><small>Video</small></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="folder-panel hidden" id="protonFolder" data-folder-panel="proton" aria-label="Proton stuff">
-    <div class="folder-head">
-      <span>Proton Stuff</span>
-      <button class="folder-close" type="button" data-folder-close aria-label="Close Proton folder">x</button>
-    </div>
-    <div class="folder-grid">
-      <a class="folder-link" href="https://mail.proton.me" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">M</span>
-        <span class="folder-label"><strong>Mail</strong><small>Encrypted inbox</small></span>
-      </a>
-      <a class="folder-link" href="https://drive.proton.me" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">D</span>
-        <span class="folder-label"><strong>Drive</strong><small>Private files</small></span>
-      </a>
-      <a class="folder-link" href="https://calendar.proton.me" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">C</span>
-        <span class="folder-label"><strong>Calendar</strong><small>Schedule</small></span>
-      </a>
-      <a class="folder-link" href="https://pass.proton.me" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">P</span>
-        <span class="folder-label"><strong>Pass</strong><small>Passwords</small></span>
-      </a>
-      <a class="folder-link" href="https://account.proton.me/vpn" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">V</span>
-        <span class="folder-label"><strong>VPN</strong><small>Account</small></span>
-      </a>
-      <a class="folder-link" href="https://account.proton.me" target="_blank" rel="noopener noreferrer">
-        <span class="folder-icon proton" aria-hidden="true">A</span>
-        <span class="folder-label"><strong>Account</strong><small>Security</small></span>
-      </a>
-    </div>
-  </section>
-
-  <div id="dynamicFolderPanels"></div>
-
-  <div class="start-menu" id="startMenu" aria-label="Quick actions">
-    <div class="start-top">
-      <div class="start-avatar" aria-hidden="true"></div>
-      <div>
-        <strong>Welcome</strong>
-        <small>Choose a quick action</small>
+  <!-- ============ Folder dialog ============ -->
+  <dialog class="dialog folder-dialog" id="folderDialog" aria-labelledby="folderTitle">
+    <div class="dialog-head">
+      <h2 id="folderTitle">Folder</h2>
+      <div class="dialog-head-actions">
+        <button type="button" class="btn btn-sm" id="folderEdit" hidden>Rename / icon</button>
+        <button type="button" class="icon-close" data-close aria-label="Close">×</button>
       </div>
     </div>
-    <div class="start-body">
-      <div class="start-right">
-        <button class="menu-item" type="button" data-folder-toggle data-folder="google" aria-controls="googleFolder" aria-expanded="false">
-          <span class="menu-icon icon-google" aria-hidden="true"></span>
-          <span class="menu-copy"><span>Google Stuff</span><small>Search, mail, drive, video</small></span>
-        </button>
-        <button class="menu-item" type="button" data-folder-toggle data-folder="proton" aria-controls="protonFolder" aria-expanded="false">
-          <span class="menu-icon icon-proton" aria-hidden="true"></span>
-          <span class="menu-copy"><span>Proton Stuff</span><small>Mail, drive, pass, VPN</small></span>
-        </button>
-        <button class="menu-item" type="button" data-note-toggle aria-controls="notePanel" aria-expanded="false">
-          <span class="menu-icon icon-notes" aria-hidden="true"></span>
-          <span class="menu-copy"><span>Notes</span><small>Local scratchpad</small></span>
-        </button>
-        <a class="menu-item" href="https://github.com" target="_blank" rel="noopener noreferrer">
-          <span class="menu-icon icon-code" aria-hidden="true"></span>
-          <span class="menu-copy"><span>GitHub</span><small>Code workspace</small></span>
-        </a>
-        <a class="menu-item" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
-          <span class="menu-icon icon-chatgpt" aria-hidden="true"></span>
-          <span class="menu-copy"><span>ChatGPT</span><small>AI assistant</small></span>
-        </a>
-        <button class="menu-item" type="button" data-settings-toggle aria-controls="settingsPanel" aria-expanded="false">
-          <span class="menu-icon icon-settings" aria-hidden="true"></span>
-          <span class="menu-copy"><span>Settings</span><small>Themes, background, shortcuts, weather</small></span>
-        </button>
-        <section class="settings-panel hidden" id="settingsPanel" aria-label="Homepage settings">
-          <div class="settings-head">
-            <span>Settings</span>
-            <button class="settings-close" id="closeSettings" type="button" aria-label="Close settings">x</button>
-          </div>
+    <div class="tiles folder-tiles" id="folderTiles"></div>
+  </dialog>
 
-          <div class="settings-section">
-            <p class="settings-section-title">Theme</p>
-            <div class="theme-grid" id="themeGrid"></div>
-          </div>
+  <!-- ============ Add / edit dialog ============ -->
+  <dialog class="dialog editor-dialog" id="editorDialog" aria-labelledby="editorTitle">
+    <form method="dialog" id="editorForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="editorTitle">Add shortcut</h2>
+        <button type="button" class="icon-close" data-close aria-label="Close">×</button>
+      </div>
 
-          <div class="settings-section">
-            <p class="settings-section-title">Background</p>
-            <div class="bg-picker-row">
-              <label class="bg-picker-label" for="bgFileInput">Upload image</label>
-              <input type="file" id="bgFileInput" accept="image/png,image/jpeg,image/webp" class="sr-only">
-              <button class="bg-reset" id="bgResetBtn" type="button">Reset to theme</button>
-            </div>
-            <p class="bg-hint">Images are stored locally in this browser only (under 2 MB).</p>
+      <div class="dialog-body">
+        <div class="editor-top">
+          <div class="editor-preview" id="edPreview" aria-hidden="true"></div>
+          <div class="segmented" id="edType" role="radiogroup" aria-label="Type">
+            <button type="button" role="radio" data-value="link" aria-checked="true">Link</button>
+            <button type="button" role="radio" data-value="folder" aria-checked="false">Folder</button>
           </div>
+        </div>
 
-          <div class="settings-section">
-            <p class="settings-section-title">Weather</p>
-            <div class="weather-row">
-              <input type="text" id="weatherCityInput" class="weather-city-input" placeholder="City name (optional)" autocomplete="off">
-              <button class="weather-use-btn" id="weatherUseLocationBtn" type="button">Use my location</button>
-            </div>
-            <div class="weather-error" id="weatherError" role="status"></div>
-            <p class="weather-hint">Leave blank and click "Use my location" to auto-detect. Powered by Open-Meteo.</p>
-          </div>
+        <label class="field">
+          <span>Name</span>
+          <input id="edName" type="text" maxlength="30" autocomplete="off" placeholder="Example: Roblox">
+        </label>
 
-          <div class="settings-section">
-            <p class="settings-section-title">Custom shortcuts</p>
-            <form class="shortcut-form" id="shortcutForm">
-              <label class="shortcut-field">
-                <span>Name</span>
-                <input id="shortcutName" type="text" maxlength="24" autocomplete="off" placeholder="Example: Roblox">
-              </label>
-              <label class="shortcut-field">
-                <span>Website</span>
-                <input id="shortcutUrl" type="text" autocomplete="off" placeholder="https://www.roblox.com">
-              </label>
-              <label class="shortcut-field">
-                <span>Icon text</span>
-                <input id="shortcutIconText" type="text" maxlength="2" autocomplete="off" placeholder="R">
-              </label>
-              <label class="shortcut-field">
-                <span>Icon image</span>
-                <input id="shortcutIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-              </label>
-              <div class="shortcut-actions">
-                <button class="shortcut-add" type="submit">Add Shortcut</button>
-              </div>
-              <div class="shortcut-error" id="shortcutError" role="status"></div>
-            </form>
-            <div class="shortcut-list" id="shortcutList"></div>
-          </div>
+        <label class="field" id="edUrlField">
+          <span>Website</span>
+          <input id="edUrl" type="text" autocomplete="off" placeholder="roblox.com">
+        </label>
 
-          <div class="settings-section">
-            <p class="settings-section-title">Custom folders</p>
-            <form class="folder-group-form" id="folderGroupForm">
-              <label class="shortcut-field">
-                <span>Folder name</span>
-                <input id="folderGroupName" type="text" maxlength="24" autocomplete="off" placeholder="Example: Work Tools">
-              </label>
-              <div class="folder-group-links" id="folderGroupLinks"></div>
-              <button class="folder-group-add-link" id="folderGroupAddLink" type="button">+ Add link</button>
-              <div class="shortcut-actions">
-                <button class="shortcut-add" type="submit">Add Folder</button>
-              </div>
-              <div class="shortcut-error" id="folderGroupError" role="status"></div>
-            </form>
-            <div class="folder-group-list" id="folderGroupList"></div>
+        <label class="field" id="edParentField">
+          <span>Show it in</span>
+          <select id="edParent"></select>
+        </label>
+
+        <div class="field">
+          <span>Icon</span>
+          <div class="segmented" id="edIconKind" role="radiogroup" aria-label="Icon type">
+            <button type="button" role="radio" data-value="auto" aria-checked="true">Auto</button>
+            <button type="button" role="radio" data-value="text" aria-checked="false">Emoji / text</button>
+            <button type="button" role="radio" data-value="upload" aria-checked="false">Upload</button>
+            <button type="button" role="radio" data-value="url" aria-checked="false">Image link</button>
           </div>
-        </section>
+          <p class="hint" id="edIconHintAuto">Uses the website's own logo.</p>
+          <input id="edIconText" type="text" maxlength="3" autocomplete="off" placeholder="🎮 or AB" hidden>
+          <label class="file-btn" id="edIconUploadWrap" hidden>
+            <input id="edIconFile" type="file" accept="image/*" class="sr-only">
+            <span>Choose image…</span>
+          </label>
+          <input id="edIconUrl" type="text" autocomplete="off" placeholder="https://example.com/logo.png" hidden>
+        </div>
+
+        <p class="form-error" id="edError" role="status"></p>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-danger" id="edDelete" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-accent" id="edSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Settings drawer ============ -->
+  <aside class="drawer" id="settingsDrawer" aria-label="Settings" hidden>
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button type="button" class="icon-close" data-drawer-close aria-label="Close settings">×</button>
+    </div>
+    <div class="drawer-body">
+
+      <section class="set-section">
+        <h3>Theme</h3>
+        <div class="theme-grid" id="themeGrid"></div>
+        <h4 class="set-subhead">Holidays</h4>
+        <div class="theme-grid" id="holidayGrid"></div>
+        <div class="set-row">
+          <label class="switch"><input type="checkbox" id="setHolidays"><span></span></label>
+          <span class="set-label">Switch to holiday themes on their dates</span>
+        </div>
+        <p class="hint" id="holidayNow"></p>
+        <div class="set-row">
+          <label class="switch"><input type="checkbox" id="setShuffle"><span></span></label>
+          <span class="set-label">New random theme every time I open the page</span>
+        </div>
+        <label class="set-row">
+          <span class="set-label">Animations</span>
+          <select id="setMotion">
+            <option value="auto">Follow Windows setting</option>
+            <option value="on">On</option>
+            <option value="off">Off (still picture)</option>
+          </select>
+        </label>
+        <div class="set-row">
+          <span class="set-label">Accent color</span>
+          <input type="color" id="setAccent" aria-label="Accent color">
+          <button type="button" class="btn btn-sm" id="setAccentReset">Theme default</button>
+        </div>
+      </section>
+
+      <section class="set-section">
+        <h3>Background</h3>
+        <div class="set-row wrap">
+          <label class="file-btn">
+            <input type="file" id="setBgFile" accept="image/*" class="sr-only">
+            <span>Upload image…</span>
+          </label>
+          <input type="text" id="setBgUrl" class="grow" placeholder="…or paste an image link" autocomplete="off">
+          <button type="button" class="btn btn-sm" id="setBgRemove">Remove</button>
+        </div>
+        <label class="set-slider">
+          <span>Darken</span>
+          <input type="range" id="setDim" min="0" max="80" step="1">
+        </label>
+        <label class="set-slider">
+          <span>Blur</span>
+          <input type="range" id="setBlur" min="0" max="20" step="1">
+        </label>
+      </section>
+
+      <section class="set-section">
+        <h3>Layout</h3>
+        <label class="set-row">
+          <span class="set-label">Shortcuts position</span>
+          <select id="setLayout">
+            <option value="auto">Theme's choice</option>
+            <option value="center">Center grid</option>
+            <option value="dock">Bottom dock</option>
+          </select>
+        </label>
+        <label class="set-row">
+          <span class="set-label">Icon size</span>
+          <select id="setTileSize">
+            <option value="s">Small</option>
+            <option value="m">Medium</option>
+            <option value="l">Large</option>
+          </select>
+        </label>
+        <div class="toggle-list">
+          <label class="set-row"><label class="switch"><input type="checkbox" id="setShowLabels"><span></span></label><span class="set-label">Names under icons</span></label>
+          <label class="set-row"><label class="switch"><input type="checkbox" id="setShowClock"><span></span></label><span class="set-label">Clock</span></label>
+          <label class="set-row"><label class="switch"><input type="checkbox" id="set24h"><span></span></label><span class="set-label">24-hour clock</span></label>
+          <label class="set-row"><label class="switch"><input type="checkbox" id="setShowDate"><span></span></label><span class="set-label">Date</span></label>
+          <label class="set-row"><label class="switch"><input type="checkbox" id="setShowWeather"><span></span></label><span class="set-label">Weather</span></label>
+          <label class="set-row"><label class="switch"><input type="checkbox" id="setShowSearch"><span></span></label><span class="set-label">Search bar</span></label>
+        </div>
+      </section>
+
+      <section class="set-section">
+        <h3>Search</h3>
+        <label class="set-row">
+          <span class="set-label">Search engine</span>
+          <select id="setEngine"></select>
+        </label>
+        <label class="set-row"><label class="switch"><input type="checkbox" id="setNewTab"><span></span></label><span class="set-label">Open links and searches in a new tab</span></label>
+      </section>
+
+      <section class="set-section">
+        <h3>Weather</h3>
+        <div class="set-row wrap">
+          <input type="text" id="setCity" class="grow" placeholder="City (blank = auto-detect)" autocomplete="off">
+          <button type="button" class="btn btn-sm" id="setCityLocate">Use my location</button>
+        </div>
+        <label class="set-row">
+          <span class="set-label">Units</span>
+          <select id="setUnits">
+            <option value="c">°C</option>
+            <option value="f">°F</option>
+          </select>
+        </label>
+        <p class="form-error" id="setCityError" role="status"></p>
+      </section>
+
+      <section class="set-section">
+        <h3>Backup</h3>
+        <p class="hint">Everything is saved in this browser only. Export a backup to move it to another PC or browser.</p>
+        <div class="set-row wrap">
+          <button type="button" class="btn btn-sm" id="setExport">Export backup</button>
+          <label class="file-btn btn-sm">
+            <input type="file" id="setImport" accept="application/json,.json" class="sr-only">
+            <span>Import backup</span>
+          </label>
+          <button type="button" class="btn btn-sm btn-danger" id="setReset">Reset to default</button>
+        </div>
+      </section>
+
+      <p class="hint shortcuts-hint">Keyboard: <kbd>/</kbd> search · <kbd>E</kbd> edit · <kbd>N</kbd> notes · <kbd>S</kbd> settings · <kbd>Esc</kbd> close</p>
+    </div>
+  </aside>
+
+  <!-- ============ Notes drawer ============ -->
+  <aside class="drawer notes-drawer" id="notesDrawer" aria-label="Notes" hidden>
+    <div class="drawer-head">
+      <h2>Notes</h2>
+      <div class="dialog-head-actions">
+        <div class="segmented segmented-sm" id="noteMode" role="radiogroup" aria-label="Notes mode">
+          <button type="button" role="radio" data-value="write" aria-checked="true">Write</button>
+          <button type="button" role="radio" data-value="preview" aria-checked="false">Preview</button>
+        </div>
+        <button type="button" class="icon-close" data-drawer-close aria-label="Close notes">×</button>
       </div>
     </div>
-    <div class="start-footer">
-      <span class="footer-btn footer-status">Local Home</span>
+    <div class="note-tabs" id="noteTabs" role="tablist" aria-label="Notes"></div>
+    <textarea id="notes" aria-label="Note text" placeholder="Write anything. Try # heading, - bullet, - [ ] checkbox, **bold**, *italic*, [link](https://example.com)"></textarea>
+    <div class="notes-preview" id="notesPreview" hidden></div>
+    <div class="drawer-foot">
+      <span class="hint">Saved automatically.</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-sm" id="noteRename">Rename</button>
+      <button type="button" class="btn btn-sm" id="noteDelete">Delete</button>
+      <button type="button" class="btn btn-sm btn-accent" id="noteAdd">+ New</button>
     </div>
-  </div>
+  </aside>
 
-  <div class="taskbar">
-    <div class="task-center">
-      <div class="task-buttons">
-        <button class="task-btn" type="button" title="Google Stuff" aria-label="Open Google stuff" aria-controls="googleFolder" aria-expanded="false" data-folder-toggle data-folder="google"></button>
-        <button class="task-btn" id="openNotes" type="button" title="Notes" aria-label="Open notes" aria-controls="notePanel" aria-expanded="false" data-note-toggle></button>
-        <button class="task-btn" type="button" title="Proton Stuff" aria-label="Open Proton stuff" aria-controls="protonFolder" aria-expanded="false" data-folder-toggle data-folder="proton"></button>
-      </div>
-      <button class="launcher-btn" id="startButton" type="button" aria-label="Open menu" aria-controls="startMenu" aria-expanded="false"></button>
-      <div class="task-buttons">
-        <a class="task-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" title="Code" aria-label="Open GitHub"></a>
-        <a class="task-btn" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" title="ChatGPT" aria-label="Open ChatGPT"></a>
-      </div>
-      <div class="custom-folders" id="customFolders" aria-label="Custom folders"></div>
-      <div class="custom-shortcuts" id="customShortcuts" aria-label="Custom shortcuts"></div>
-    </div>
-  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
