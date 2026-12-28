@@ -757,5 +757,27 @@
     node(el, "d-vignette");
   }
 
-  window.HOLIDAY_ART = { christmas, fireworks, cny, hearts, easter, jani, halloween, latvia, feathers, motes };
+  function embers(el) {
+    for (let i = 0; i < 40; i += 1) {
+      rise(el, "d-emberdot", { size: R(2, 5), dur: R(8, 16), dx: R(-120, 120) });
+    }
+    for (let i = 0; i < 18; i += 1) {
+      node(el, "d-mote", {
+        left: `${R(0, 100)}%`, top: `${R(0, 100)}%`, "--s": `${R(2, 4)}px`, "--c": pick(["#ff9a4d", "#ff3355", "#ffd27a"]),
+        "--dur": `${R(9, 18)}s`, "--delay": `${-R(0, 18)}s`, "--dx": `${R(-80, 80)}px`, "--dy": `${R(-100, 40)}px`
+      });
+    }
+    node(el, "d-vignette red");
+  }
+
+  function leaves(el) {
+    const colors = ["#c2381f", "#e0622d", "#a12a1a", "#f0a35a", "#e8b7c4"];
+    for (let i = 0; i < 26; i += 1) {
+      const size = R(8, 16);
+      fall(el, `d-leafwrap${size < 11 ? " d-far" : ""}`, { size, dur: R(12, 22), dx: R(-200, 60) },
+        `<div class="d-leaf" style="--lc:${pick(colors)};--td:${R(2, 4).toFixed(1)}s"></div>`);
+    }
+  }
+
+  window.HOLIDAY_ART = { christmas, fireworks, cny, hearts, easter, jani, halloween, latvia, feathers, motes, embers, leaves };
 })();

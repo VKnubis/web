@@ -1377,6 +1377,25 @@ body[data-scene="fx"] .scene-fx { display: block; }
   background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(8, 5, 20, 0.55) 100%);
 }
 
+.d-vignette.red { background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(20, 0, 4, 0.6) 100%); }
+
+.d-emberdot {
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 8px 3px rgba(255, 70, 40, 0.7);
+}
+
+.d-leaf {
+  width: var(--s);
+  height: calc(var(--s) * 0.7);
+  border-radius: 0 80% 0 80%;
+  background: var(--lc);
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.15);
+  animation: d-tumble var(--td) linear infinite;
+}
+
 /* Greeting under the clock */
 .greeting {
   margin-top: 14px;

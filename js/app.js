@@ -96,13 +96,23 @@ const THEMES = [
   },
   {
     id: "albedo-dark", label: "Albedo", mode: "dark", scene: "none", layout: "dock", fx: "motes",
-    bg: "center 30% / cover no-repeat url(\"assets/img/albedo-dark.jpg?v=2\"), #120e22",
+    bg: "center 30% / cover no-repeat url(\"assets/img/albedo-dark.jpg?v=3\"), #120e22",
     vars: { "--surface": "rgba(16,12,32,.62)", "--surface-hover": "rgba(44,34,78,.8)", "--border": "rgba(190,170,255,.2)", "--accent": "#e9dc5a", "--accent-ink": "#1a1530", "--hero-fg": "#f3efff", "--hero-shadow": "0 2px 16px rgba(10,6,24,.8)" }
   },
   {
     id: "albedo-wings", label: "Albedo · Wings", mode: "light", scene: "none", layout: "dock", fx: "feathers",
-    bg: "right center / cover no-repeat url(\"assets/img/albedo-wings.jpg?v=2\"), #e9e4f0",
+    bg: "right center / cover no-repeat url(\"assets/img/albedo-wings.jpg?v=3\"), #e9e4f0",
     vars: { "--fg": "#251c38", "--muted": "rgba(37,28,56,.58)", "--surface": "rgba(255,255,255,.62)", "--surface-hover": "rgba(255,255,255,.88)", "--border": "rgba(60,40,100,.14)", "--accent": "#5b3f99", "--accent-ink": "#ffffff", "--tile": "#ffffff", "--hero-fg": "#251c38", "--hero-shadow": "0 1px 12px rgba(255,255,255,.7)" }
+  },
+  {
+    id: "shalltear", label: "Shalltear", mode: "dark", scene: "none", layout: "dock", fx: "embers",
+    bg: "center 25% / cover no-repeat url(\"assets/img/shalltear.jpg?v=1\"), #1a0508",
+    vars: { "--surface": "rgba(24,4,8,.62)", "--surface-hover": "rgba(70,12,22,.8)", "--border": "rgba(255,80,100,.22)", "--accent": "#ff3355", "--accent-ink": "#ffffff", "--hero-fg": "#fff0f2", "--hero-shadow": "0 2px 16px rgba(20,0,4,.85)" }
+  },
+  {
+    id: "seasons", label: "Four Seasons", mode: "dark", scene: "none", layout: "dock", fx: "leaves",
+    bg: "center / cover no-repeat url(\"assets/img/seasons.jpg?v=1\"), #1d2a2c",
+    vars: { "--surface": "rgba(18,30,32,.55)", "--surface-hover": "rgba(40,62,64,.75)", "--border": "rgba(220,200,150,.22)", "--accent": "#d9b46a", "--accent-ink": "#1d1406", "--hero-fg": "#f4efe4", "--hero-shadow": "0 2px 14px rgba(10,18,20,.8)" }
   }
 ];
 
