@@ -1554,8 +1554,7 @@ function setActiveSuggestion(index) {
 function go(target) {
   if (!target) return;
   hideSuggestions();
-  if (config.newTab) window.open(target, "_blank", "noopener,noreferrer");
-  else window.location.href = target;
+  window.location.href = target;
 }
 
 function runSuggestion(index) {

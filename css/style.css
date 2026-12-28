@@ -724,7 +724,7 @@ body[data-scene="fx"] .scene-fx { display: block; }
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 46vh;
+  height: max(46vh, 25vw);
 }
 
 .d-topgarland {
