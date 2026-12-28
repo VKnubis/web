@@ -93,6 +93,16 @@ const THEMES = [
     id: "oled", label: "OLED Black", mode: "dark", scene: "none", layout: "center",
     bg: "#000000",
     vars: { "--surface": "rgba(18,18,18,.9)", "--surface-hover": "#1e1e1e", "--border": "rgba(255,255,255,.08)", "--accent": "#ffffff", "--accent-ink": "#000000", "--hero-shadow": "none" }
+  },
+  {
+    id: "albedo-dark", label: "Albedo", mode: "dark", scene: "none", layout: "dock", fx: "motes",
+    bg: "center 30% / cover no-repeat url(\"assets/img/albedo-dark.jpg\"), #120e22",
+    vars: { "--surface": "rgba(16,12,32,.62)", "--surface-hover": "rgba(44,34,78,.8)", "--border": "rgba(190,170,255,.2)", "--accent": "#e9dc5a", "--accent-ink": "#1a1530", "--hero-fg": "#f3efff", "--hero-shadow": "0 2px 16px rgba(10,6,24,.8)" }
+  },
+  {
+    id: "albedo-wings", label: "Albedo · Wings", mode: "light", scene: "none", layout: "dock", fx: "feathers",
+    bg: "right center / cover no-repeat url(\"assets/img/albedo-wings.jpg\"), #e9e4f0",
+    vars: { "--fg": "#251c38", "--muted": "rgba(37,28,56,.58)", "--surface": "rgba(255,255,255,.62)", "--surface-hover": "rgba(255,255,255,.88)", "--border": "rgba(60,40,100,.14)", "--accent": "#5b3f99", "--accent-ink": "#ffffff", "--tile": "#ffffff", "--hero-fg": "#251c38", "--hero-shadow": "0 1px 12px rgba(255,255,255,.7)" }
   }
 ];
 

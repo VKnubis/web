@@ -726,5 +726,36 @@
     for (let i = 0; i < 26; i += 1) fall(el, "fx-snow", { size: R(2, 4), dur: R(12, 22), dx: R(-30, 30) });
   }
 
-  window.HOLIDAY_ART = { christmas, fireworks, cny, hearts, easter, jani, halloween, latvia };
+  // ===================== Picture themes (Albedo) =====================
+  const FEATHER_SVG = (color, vein) => `<svg viewBox="0 0 20 60" aria-hidden="true">
+    <path d="M10 2 C 18 12 19 30 14 46 C 12 52 11 56 10 58 C 9 56 8 52 6 46 C 1 30 2 12 10 2Z" fill="${color}"/>
+    <path d="M10 6 V 59" stroke="${vein}" stroke-width="1"/>
+    <path d="M10 18 l5 -4 M10 26 l6 -4 M10 34 l5 -4 M10 22 l-5 -4 M10 30 l-6 -4 M10 38 l-5 -4" stroke="${vein}" stroke-width=".6" opacity=".6"/></svg>`;
+
+  function feathers(el) {
+    for (let i = 0; i < 22; i += 1) {
+      const dark = Math.random() < 0.55;
+      const size = R(16, 34);
+      fall(el, `d-feather${size < 22 ? " d-far" : ""}`, { size, dur: R(12, 22), dx: R(-160, 160) },
+        `<div class="d-flutter" style="--fd:${R(2.5, 4.5).toFixed(1)}s">${dark ? FEATHER_SVG("#2a2236", "#6a5a82") : FEATHER_SVG("#f7f4fb", "#b9aecb")}</div>`);
+    }
+    for (let i = 0; i < 26; i += 1) {
+      node(el, "d-mote", {
+        left: `${R(45, 100)}%`, top: `${R(10, 95)}%`, "--s": `${R(2, 4)}px`, "--c": pick(["#ffffff", "#d8ccff", "#fff3c4"]),
+        "--dur": `${R(8, 16)}s`, "--delay": `${-R(0, 16)}s`, "--dx": `${R(-60, 60)}px`, "--dy": `${R(-80, 20)}px`
+      });
+    }
+  }
+
+  function motes(el) {
+    for (let i = 0; i < 46; i += 1) {
+      node(el, "d-mote", {
+        left: `${R(0, 100)}%`, top: `${R(0, 100)}%`, "--s": `${R(2, 5)}px`, "--c": pick(["#b7a6ff", "#8f7cff", "#e9dc5a", "#ffffff"]),
+        "--dur": `${R(9, 18)}s`, "--delay": `${-R(0, 18)}s`, "--dx": `${R(-90, 90)}px`, "--dy": `${R(-120, 40)}px`
+      });
+    }
+    node(el, "d-vignette");
+  }
+
+  window.HOLIDAY_ART = { christmas, fireworks, cny, hearts, easter, jani, halloween, latvia, feathers, motes };
 })();

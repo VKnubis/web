@@ -1350,6 +1350,33 @@ body[data-scene="fx"] .scene-fx { display: block; }
 
 .d-creflect { animation: d-glowpulse 1.2s ease-in-out infinite alternate; animation-delay: var(--delay); }
 
+/* Picture themes (Albedo) */
+.d-feather svg { display: block; width: var(--s); height: auto; filter: drop-shadow(0 4px 6px rgba(30, 20, 50, 0.25)); }
+.d-flutter { animation: d-flutter var(--fd) ease-in-out infinite alternate; }
+
+@keyframes d-flutter {
+  0% { transform: rotate(-35deg) translateX(-10px); }
+  100% { transform: rotate(35deg) translateX(10px); }
+}
+
+.d-mote {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  opacity: 0.75;
+  animation: fx-wander var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.d-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(8, 5, 20, 0.55) 100%);
+}
+
 /* Greeting under the clock */
 .greeting {
   margin-top: 14px;
