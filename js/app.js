@@ -332,12 +332,16 @@ const FX = {
 let builtFx = "";
 
 function buildFx(kind) {
-  if (kind === builtFx) return;
+  const detailed = config.holidayStyle !== "simple" && window.HOLIDAY_ART && window.HOLIDAY_ART[kind];
+  const key = kind ? `${kind}:${detailed ? "detailed" : "simple"}` : "";
+  if (key === builtFx) return;
   const el = $("#fxScene");
   el.innerHTML = "";
   el.dataset.fx = kind || "";
-  builtFx = kind || "";
-  if (kind && FX[kind]) FX[kind](el);
+  el.dataset.style = detailed ? "detailed" : "simple";
+  builtFx = key;
+  if (detailed) window.HOLIDAY_ART[kind](el);
+  else if (kind && FX[kind]) FX[kind](el);
 }
 
 const ENGINES = {
@@ -517,6 +521,7 @@ function defaultConfig() {
     theme: "lifedeath",
     shuffle: false,
     holidays: true,
+    holidayStyle: "detailed",
     holidaySkip: "",
     motion: "auto",
     accent: "",
@@ -1253,6 +1258,7 @@ function syncSettingsForm() {
   $("#setHolidays").checked = config.holidays;
   $("#setShuffle").checked = config.shuffle;
   $("#setMotion").value = config.motion;
+  $("#setHolidayStyle").value = config.holidayStyle === "simple" ? "simple" : "detailed";
   $("#setAccent").value = config.accent || getTheme(activeThemeId).vars["--accent"] || "#7aa2ff";
   $("#setBgUrl").value = /^data:/.test(config.bg.image) ? "" : config.bg.image;
   $("#setDim").value = config.bg.dim;
@@ -1291,6 +1297,7 @@ function setupSettings() {
     renderHolidayHint();
   }));
   $("#setMotion").addEventListener("change", (e) => update(() => { config.motion = e.target.value; }));
+  $("#setHolidayStyle").addEventListener("change", (e) => update(() => { config.holidayStyle = e.target.value; }));
   $("#setShuffle").addEventListener("change", (e) => update(() => {
     config.shuffle = e.target.checked;
     if (config.shuffle) config.accent = "";
